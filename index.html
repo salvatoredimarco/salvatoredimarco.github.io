@@ -1,1 +1,417 @@
-test
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salvatore Di Marco</title>
+  <style>
+    :root {
+      --green-deep:  #1a4731;
+      --green-mid:   #2d6a4f;
+      --teal:        #40916c;
+      --teal-light:  #52b788;
+      --mint:        #95d5b2;
+      --sky-teal:    #74c2b7;
+      --blue-mid:    #4a90b8;
+      --blue-deep:   #1e5f8a;
+      --bg:          #f0f7f4;
+      --text:        #1b2e25;
+      --muted:       #5a7a6a;
+      --card-bg:     #ffffff;
+      --border:      #c3e0d4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--green-deep);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2.5rem;
+      height: 56px;
+    }
+
+    nav .logo {
+      color: var(--mint);
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      font-style: italic;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: #b7deca;
+      text-decoration: none;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--mint); }
+
+    /* ── HERO ── */
+    header {
+      background: linear-gradient(135deg, var(--green-deep) 0%, var(--teal) 50%, var(--blue-mid) 100%);
+      color: #fff;
+      padding: 7rem 2.5rem 5rem;
+      text-align: center;
+    }
+
+    header .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal-light), var(--blue-mid));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      margin: 0 auto 1.5rem;
+      border: 3px solid rgba(255,255,255,0.35);
+    }
+
+    header h1 {
+      font-size: 2.6rem;
+      font-weight: normal;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+    }
+
+    header .tagline {
+      font-size: 1.05rem;
+      color: var(--mint);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+
+    header p {
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 1rem;
+      color: #d4ede3;
+      line-height: 1.75;
+    }
+
+    /* ── LAYOUT ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 2rem 6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 5rem;
+    }
+
+    section h2 {
+      font-size: 1.3rem;
+      font-weight: normal;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--blue-mid));
+    }
+
+    .card:hover {
+      box-shadow: 0 6px 24px rgba(45,106,79,0.13);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      color: var(--green-mid);
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .card .tag {
+      display: inline-block;
+      margin-top: 0.9rem;
+      font-size: 0.72rem;
+      font-family: 'Helvetica Neue', sans-serif;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      background: #e6f4ee;
+      color: var(--teal);
+    }
+
+    /* ── PUBLICATIONS ── */
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .pub {
+      background: var(--card-bg);
+      border-left: 3px solid var(--teal-light);
+      padding: 1.2rem 1.5rem;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .pub h3 {
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .pub .venue {
+      font-size: 0.85rem;
+      color: var(--blue-mid);
+      font-style: italic;
+    }
+
+    .pub .year {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* ── INTERESTS ── */
+    .interests-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .interest-pill {
+      padding: 0.45rem 1.1rem;
+      border-radius: 30px;
+      font-size: 0.88rem;
+      font-family: 'Helvetica Neue', sans-serif;
+      border: 1.5px solid;
+      transition: background 0.2s;
+    }
+
+    .interest-pill:nth-child(3n+1) {
+      border-color: var(--teal);
+      color: var(--green-mid);
+    }
+    .interest-pill:nth-child(3n+2) {
+      border-color: var(--blue-mid);
+      color: var(--blue-deep);
+    }
+    .interest-pill:nth-child(3n+3) {
+      border-color: var(--sky-teal);
+      color: var(--teal);
+    }
+
+    /* ── CONTACT ── */
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--card-bg);
+      background: linear-gradient(135deg, var(--teal), var(--blue-mid));
+      padding: 0.55rem 1.3rem;
+      border-radius: 6px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      transition: opacity 0.2s;
+    }
+
+    .contact-link:hover { opacity: 0.85; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-family: 'Helvetica Neue', sans-serif;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      header h1 { font-size: 2rem; }
+      nav { padding: 0 1rem; }
+      nav ul { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <span class="logo">S. Di Marco</span>
+  <ul>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#interests">Interests</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<header>
+  <div class="avatar">&#127807;</div>
+  <h1>Salvatore Di Marco</h1>
+  <p class="tagline">Researcher &middot; Developer &middot; Curious Mind</p>
+  <p>
+    Welcome. I work at the intersection of technology and ideas &mdash; building things,
+    exploring systems, and asking questions that resist easy answers.
+    Feel free to explore my projects, publications, and interests below.
+  </p>
+</header>
+
+<!-- ── MAIN ── -->
+<main>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+
+      <div class="card">
+        <h3>Project Alpha</h3>
+        <p>A brief description of what this project does, the problem it solves, and its current status.</p>
+        <span class="tag">Research</span>
+      </div>
+
+      <div class="card">
+        <h3>Project Beta</h3>
+        <p>Short overview of goals, methods, and any notable outcomes or tools produced.</p>
+        <span class="tag">Development</span>
+      </div>
+
+      <div class="card">
+        <h3>Project Gamma</h3>
+        <p>What you built, why it matters, and what technologies or approaches are involved.</p>
+        <span class="tag">Open Source</span>
+      </div>
+
+      <div class="card">
+        <h3>Project Delta</h3>
+        <p>A placeholder for another ongoing or completed project &mdash; replace with your own details.</p>
+        <span class="tag">In Progress</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <h2>Publications</h2>
+    <div class="pub-list">
+
+      <div class="pub">
+        <h3>Title of Publication One</h3>
+        <div class="venue">Journal or Conference Name, Volume X</div>
+        <div class="year">2024 &mdash; Authors: S. Di Marco et al.</div>
+      </div>
+
+      <div class="pub">
+        <h3>Title of Publication Two</h3>
+        <div class="venue">Proceedings of Some Conference</div>
+        <div class="year">2023 &mdash; Authors: S. Di Marco, Co-Author</div>
+      </div>
+
+      <div class="pub">
+        <h3>Title of Publication Three</h3>
+        <div class="venue">Another Journal or Workshop</div>
+        <div class="year">2022 &mdash; Authors: S. Di Marco et al.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INTERESTS -->
+  <section id="interests">
+    <h2>Interests</h2>
+    <div class="interests-flex">
+      <span class="interest-pill">Complex Systems</span>
+      <span class="interest-pill">Machine Learning</span>
+      <span class="interest-pill">Philosophy of Science</span>
+      <span class="interest-pill">Network Theory</span>
+      <span class="interest-pill">Open Source Software</span>
+      <span class="interest-pill">Natural Language Processing</span>
+      <span class="interest-pill">Theoretical Computer Science</span>
+      <span class="interest-pill">Data Visualisation</span>
+      <span class="interest-pill">Ecology &amp; Sustainability</span>
+      <span class="interest-pill">Mathematics</span>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p style="margin-bottom:1.5rem; color: var(--muted); font-size:0.95rem;">
+      I'm happy to discuss ideas, collaborations, or just say hello.
+    </p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:your@email.com">&#9993; Email</a>
+      <a class="contact-link" href="https://github.com/salvatoredimarco" target="_blank">&#128027; GitHub</a>
+      <a class="contact-link" href="https://linkedin.com/in/salvatoredimarco" target="_blank">&#128101; LinkedIn</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  &copy; 2026 Salvatore Di Marco &mdash; Built with simplicity in mind.
+</footer>
+
+</body>
+</html>

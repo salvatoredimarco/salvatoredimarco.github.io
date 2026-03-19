@@ -1,0 +1,27 @@
+name: Preview Deployment (Cloudflare Pages)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write  # needed to post the preview URL as a PR comment
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: salvatoredimarco-portfolio   # change this to match your CF Pages project name
+          directory: .                               # no build step — deploy repo root
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}  # enables automatic PR comment with preview URL
+          branch: ${{ github.head_ref }}
